@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Livro</title>
+</head>
+<body>
+<h2 th:text="${#strings.isEmpty(livro.id) ? 'Cadastrar Livro' : 'Editar Livro'}"></h2>
+
+<form th:action="@{/livros}" th:object="${livro}" method="post">
+    <label>Título:</label>
+    <input type="text" th:field="*{titulo}" required><br>
+
+    <label>Autor:</label>
+    <input type="text" th:field="*{autor}"><br>
+
+    <label>Ano de Publicação:</label>
+    <input type="number" th:field="*{anoPublicacao}"><br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<a href="/livros">Voltar</a>
+</body>
+</html>
